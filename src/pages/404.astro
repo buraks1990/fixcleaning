@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+---
+<Base title="Pagina niet gevonden">
+  <section class="page-hero">
+    <div class="wrap narrow">
+      <h1>Deze pagina bestaat niet</h1>
+      <p class="lead">Misschien is de link verouderd. Ga terug naar de homepage of vraag direct een offerte aan.</p>
+      <p><a class="btn btn-accent" href={u('/')}>Naar home</a> <a class="btn btn-ghost" href={u('/offerte/')}>Offerte aanvragen</a></p>
+    </div>
+  </section>
+</Base>

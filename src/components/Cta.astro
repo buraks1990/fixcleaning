@@ -1,0 +1,20 @@
+---
+import { u } from '../lib/url';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Laat ons de gevel eerst zien',
+  text = 'Stuur een paar gegevens en eventueel een foto. We komen kijken, zetten zo nodig een proefvlak en sturen een schriftelijke offerte met werkplan.',
+} = Astro.props;
+---
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cta-action">
+      <a class="btn btn-accent btn-lg" href={u('/offerte/')}>Offerte aanvragen</a>
+      <small>Vrijblijvend, met een prijs per onderdeel.</small>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy" crumbs={[['Privacy']]}>
+  <section class="page-hero">
+    <div class="wrap narrow prose">
+      <h1>Privacyverklaring</h1>
+      <p>{site.name} gaat zorgvuldig om met uw persoonsgegevens. In deze verklaring leest u welke gegevens we verwerken en waarom.</p>
+      <h2>Welke gegevens</h2>
+      <p>Als u het offerteformulier invult, ontvangen wij uw naam, organisatie, e-mailadres, eventueel uw telefoonnummer, het adres of de plaats van het pand en de informatie die u zelf invult.</p>
+      <h2>Waarvoor</h2>
+      <ul>
+        <li>Contact met u opnemen over uw aanvraag</li>
+        <li>Een inspectie plannen en een offerte opstellen</li>
+        <li>Het uitvoeren van de opdracht</li>
+      </ul>
+      <h2>Bewaartermijn</h2>
+      <p>We bewaren uw gegevens niet langer dan nodig voor deze doelen, of zolang de wet dat voorschrijft.</p>
+      <h2>Delen met derden</h2>
+      <p>We verkopen uw gegevens niet en delen ze alleen als dat nodig is voor de uitvoering van de opdracht of wettelijk verplicht is.</p>
+      <h2>Cookies</h2>
+      <p>Deze website gebruikt geen tracking-cookies.</p>
+      <h2>Uw rechten</h2>
+      <p>U kunt ons altijd vragen uw gegevens in te zien, te wijzigen of te verwijderen{site.email ? <> via <a href={`mailto:${site.email}`}>{site.email}</a></> : ''}.</p>
+    </div>
+  </section>
+</Base>

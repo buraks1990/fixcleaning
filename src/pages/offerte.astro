@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, audiences } from '../data/site';
+import { u } from '../lib/url';
+
+type Q = { name: string; label: string; multi?: boolean; opts: string[] };
+const segs: Record<string, Q[]> = {
+  bedrijfspanden: [
+    { name: 'Diensten', label: 'Waar kunnen we mee helpen? Kies er één of meer', multi: true, opts: ['Gevelreiniging', 'Glasbewassing', 'Industriële reiniging', 'Impregneren', 'Iets anders'] },
+    { name: 'Type pand', label: 'Wat voor pand is het?', opts: ['Kantoor', 'Bedrijfshal of magazijn', 'Kantoor met hal', 'Showroom'] },
+    { name: 'Omvang', label: 'Hoe groot ongeveer?', opts: ['Tot 250 m²', '250 tot 1.000 m²', 'Meer dan 1.000 m²', 'Weet ik nog niet'] },
+    { name: 'Moment', label: 'Wanneer mag er gewerkt worden?', opts: ['Tijdens werktijd', 'Voor of na werktijd', 'In het weekend', 'Maakt niet uit'] },
+    { name: 'Frequentie', label: 'Eenmalig of vaker?', opts: ['Eenmalig', 'Periodiek onderhoud', 'Eerst eenmalig, daarna zien we verder'] },
+  ],
+  winkels: [
+    { name: 'Diensten', label: 'Waar kunnen we mee helpen? Kies er één of meer', multi: true, opts: ['Glasbewassing', 'Graffiti verwijderen', 'Gevelreiniging', 'Iets anders'] },
+    { name: 'Locaties', label: 'Om hoeveel locaties gaat het?', opts: ['Eén winkel', '2 tot 5', 'Meer dan 5', 'Een winkelcentrum'] },
+    { name: 'Frequentie glas', label: 'Hoe vaak moet het glas gewassen worden?', opts: ['Elke week', 'Elke twee weken', 'Elke maand', 'Eenmalig'] },
+    { name: 'Graffiti', label: 'Heeft u last van graffiti?', opts: ['Ja, regelmatig', 'Af en toe', 'Nee'] },
+    { name: 'Moment', label: 'Wanneer komt het beste uit?', opts: ['Voor openingstijd', 'Na sluitingstijd', 'Op een vaste rustige dag', 'Maakt niet uit'] },
+  ],
+  gemeenten: [
+    { name: 'Diensten', label: 'Waar kunnen we mee helpen? Kies er één of meer', multi: true, opts: ['Graffiti verwijderen', 'Gevelreiniging', 'Voegwerk', 'Impregneren', 'Iets anders'] },
+    { name: 'Objecten', label: 'Om wat voor objecten gaat het?', multi: true, opts: ['Tunnel of viaduct', 'Gemeentelijk gebouw', 'Straatmeubilair of bushokjes', 'Monument of kunstwerk', 'Meerdere locaties'] },
+    { name: 'Organisatie', label: 'Hoe wilt u het organiseren?', opts: ['Eenmalige opdracht', 'Vaste ronde', 'Op melding, met reactietijd', 'Raamovereenkomst of aanbesteding'] },
+    { name: 'Rapportage', label: 'Heeft u rapportage nodig?', opts: ['Ja, foto’s voor en na', 'Ja, met werkplan voor het dossier', 'Niet nodig'] },
+  ],
+  vve: [
+    { name: 'Diensten', label: 'Waar kunnen we mee helpen? Kies er één of meer', multi: true, opts: ['Gevelreiniging', 'Dakpannen reinigen', 'Voegwerk', 'Glasbewassing', 'Impregneren', 'Iets anders'] },
+    { name: 'Woningen', label: 'Hoeveel woningen?', opts: ['Tot 20', '20 tot 50', '50 tot 150', 'Meer dan 150'] },
+    { name: 'Bouwlagen', label: 'Hoeveel bouwlagen?', opts: ['1 tot 3', '4 tot 6', '7 of meer', 'Meerdere blokken'] },
+    { name: 'MJOP', label: 'Staat het in het meerjarenonderhoudsplan?', opts: ['Ja, voor dit jaar', 'Ja, voor later', 'Nee of weet ik niet'] },
+    { name: 'Besluit', label: 'Hoe ver bent u?', opts: ['We willen een offerte voor de ALV', 'Het besluit is al genomen', 'We oriënteren ons nog'] },
+  ],
+  organisaties: [
+    { name: 'Diensten', label: 'Waar kunnen we mee helpen? Kies er één of meer', multi: true, opts: ['Zonnepanelen reinigen', 'Boeidelen en dakgoot reinigen', 'Glasbewassing', 'Dakpannen reinigen', 'Impregneren', 'Gevelreiniging', 'Iets anders'] },
+    { name: 'Type organisatie', label: 'Wat voor organisatie?', opts: ['School', 'Zorglocatie', 'Sportclub of vereniging', 'Kerk of maatschappelijk gebouw', 'Anders'] },
+    { name: 'Gebouwen', label: 'Hoeveel gebouwen?', opts: ['Eén gebouw', '2 tot 5', 'Meer dan 5'] },
+    { name: 'Moment', label: 'Wanneer komt het beste uit?', opts: ['In de zomervakantie', 'In een andere vakantie', 'In het weekend', 'Maakt niet uit'] },
+  ],
+  particulieren: [
+    { name: 'Diensten', label: 'Waar kunnen we mee helpen? Kies er één of meer', multi: true, opts: ['Glasbewassing', 'Gevelreiniging', 'Dakpannen reinigen', 'Impregneren', 'Iets anders'] },
+    { name: 'Woning', label: 'Wat voor woning?', opts: ['Eengezinswoning', 'Rijwoning in een wijk', 'Twee-onder-een-kap of vrijstaand', 'Appartement of flat'] },
+    { name: 'Omvang', label: 'Voor wie?', opts: ['Alleen mijn woning', 'Samen met buren', 'Meerdere woningen in de wijk of flat'] },
+  ],
+};
+const cfg = { endpoint: site.formEndpoint, email: site.email };
+---
+<Base title="Offerte aanvragen" crumbs={[['Offerte aanvragen']]}>
+  <section class="page-hero">
+    <div class="wrap narrow">
+      <h1>Offerte aanvragen</h1>
+      <p class="lead">Een paar vragen, dan weten we wat we moeten bekijken. We komen langs, zetten zo nodig een proefvlak en sturen een schriftelijke offerte met werkplan. Vrijblijvend.</p>
+
+      <form class="form" id="offerte" method="post" action={site.formEndpoint || undefined}>
+        <fieldset>
+          <legend>1. Wat voor pand is het?</legend>
+          <div class="opts">
+            {audiences.map((a) => (
+              <label class="opt"><input type="radio" name="Type klant" value={a.title} data-seg={a.slug} required /><span>{a.title}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        {Object.entries(segs).map(([key, qs]) => (
+          <div class="seg" data-seg={key}>
+            {qs.map((q) => (
+              <fieldset>
+                <legend>{q.label}</legend>
+                <div class="opts">
+                  {q.opts.map((o) => (
+                    <label class="opt"><input type={q.multi ? 'checkbox' : 'radio'} name={q.name} value={o} disabled /><span>{o}</span></label>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+          </div>
+        ))}
+
+        <fieldset>
+          <legend>Uw gegevens</legend>
+          <label class="field">Adres of plaats<input name="Adres" required autocomplete="street-address" /></label>
+          <div class="row">
+            <label class="field">Naam<input name="Naam" required autocomplete="name" /></label>
+            <label class="field">Organisatie<input name="Organisatie" autocomplete="organization" /></label>
+          </div>
+          <div class="row">
+            <label class="field">E-mailadres<input type="email" name="E-mail" required autocomplete="email" /></label>
+            <label class="field">Telefoon (optioneel)<input type="tel" name="Telefoon" autocomplete="tel" /></label>
+          </div>
+          <label class="field">Nog iets dat we moeten weten? (optioneel)<textarea name="Opmerking" rows="4"></textarea></label>
+          <label class="hp" aria-hidden="true">Laat dit veld leeg<input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        </fieldset>
+
+        <button class="btn btn-accent btn-lg" type="submit">Offerte aanvragen</button>
+        <p class="note" style="margin-top:14px">We gebruiken uw gegevens alleen voor deze aanvraag. Zie onze <a href={u('/privacy/')}>privacyverklaring</a>.</p>
+        <div class="done" role="status">Bedankt! We nemen zo snel mogelijk contact met u op.</div>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ cfg }}>
+    const form = document.getElementById('offerte');
+    const segs = form.querySelectorAll('.seg');
+    form.querySelectorAll('input[name="Type klant"]').forEach((r) =>
+      r.addEventListener('change', () => {
+        segs.forEach((s) => {
+          const on = s.dataset.seg === r.dataset.seg;
+          s.classList.toggle('show', on);
+          s.querySelectorAll('input').forEach((i) => (i.disabled = !on));
+        });
+      })
+    );
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return;
+      if (cfg.endpoint) {
+        const res = await fetch(cfg.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (res.ok) { form.querySelector('.done').style.display = 'block'; form.reset(); }
+        else alert('Versturen is niet gelukt. Probeer het later opnieuw.');
+        return;
+      }
+      const lines = [];
+      for (const [k, v] of data.entries()) if (k !== '_gotcha' && v) lines.push(k + ': ' + v);
+      if (cfg.email) {
+        location.href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent('Offerteaanvraag via de website') + '&body=' + encodeURIComponent(lines.join('\n'));
+      } else {
+        alert('Het formulier is nog niet gekoppeld. Vul een e-mailadres of formEndpoint in src/data/site.ts in.');
+      }
+    });
+  </script>
+</Base>

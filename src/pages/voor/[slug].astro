@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Cta from '../../components/Cta.astro';
+import { audiences, serviceBySlug, type Audience } from '../../data/site';
+import { u } from '../../lib/url';
+
+export function getStaticPaths() {
+  return audiences.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props as { a: Audience };
+const list = a.services.map(serviceBySlug);
+---
+<Base title={a.title} description={a.intro} crumbs={[['Voor wie', '/voor/'], [a.title]]}>
+  <section class="page-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">{a.title}</span>
+        <h1>{a.h1}</h1>
+        <p class="lead">{a.intro}</p>
+        <ul class="checks" style="margin:24px 0">{a.points.map((p) => <li>{p}</li>)}</ul>
+        <a class="btn btn-accent btn-lg" href={u('/offerte/')}>Offerte aanvragen</a>
+      </div>
+      <div class="hero-img"><img src={u(`/img/${a.image}`)} alt={a.title} /></div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Diensten voor {a.title.toLowerCase()}</h2>
+      </div>
+      <div class="grid grid-4">
+        {list.map((s) => <Card href={`/diensten/${s.slug}/`} title={s.title} text={s.short} image={s.image} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Zo werken we</h2></div>
+      <ol class="steps grid grid-4">
+        <li><h3>Aanvraag</h3><p>Adres, dienst en eventueel een foto.</p></li>
+        <li><h3>Inspectie</h3><p>We komen kijken en zetten zo nodig een proefvlak.</p></li>
+        <li><h3>Offerte</h3><p>Prijs per onderdeel, met werkplan.</p></li>
+        <li><h3>Uitvoering</h3><p>Op het afgesproken moment, met één aanspreekpunt.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { services, audiences, type Service } from '../../data/site';
+import { u } from '../../lib/url';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const others = services.filter((o) => o.slug !== s.slug);
+---
+<Base title={s.title} description={s.intro} crumbs={[['Diensten', '/diensten/'], [s.title]]}>
+  <section class="page-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">{s.title}</span>
+        <h1>{s.h1}</h1>
+        <p class="lead">{s.intro}</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent btn-lg" href={u('/offerte/')}>Offerte aanvragen</a>
+        </div>
+      </div>
+      <div class="hero-img"><img src={u(`/img/${s.image}`)} alt={s.title} /></div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h2>Wanneer is {s.title.toLowerCase()} nodig?</h2>
+        <ul class="checks">{s.when.map((w) => <li>{w}</li>)}</ul>
+        <p style="margin-top:24px">Wordt vaak aangevraagd door:</p>
+        <ul class="link-list">
+          {audiences.map((a) => <li><a href={u(`/voor/${a.slug}/`)}>{a.title}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>In het kort</h2>
+        <table class="spec">
+          <tbody>
+            {s.spec.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Zo pakken we het aan</h2></div>
+      <ol class="steps grid grid-4">
+        {s.steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Faq items={s.faq} />
+
+  <section class="section soft">
+    <div class="wrap">
+      <h2>Andere diensten</h2>
+      <ul class="link-list">
+        {others.map((o) => <li><a href={u(`/diensten/${o.slug}/`)}>{o.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
