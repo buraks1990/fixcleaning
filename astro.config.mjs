@@ -1,10 +1,43 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // GitHub Pages: https://buraks1990.github.io/fixcleaning/
-// Gebruik je later een eigen domein (bijv. fixcleaning.nl)? Zet dan SITE_URL=https://fixcleaning.nl en BASE_PATH=/
+// Eigen domein (bijv. fixcleaning.nl)? Zet BASE_PATH=/ (zie README).
+const BASE = (process.env.BASE_PATH ?? '/fixcleaning').replace(/\/$/, '');
+
+// De pagina's gebruiken links als "/diensten/". Op GitHub Pages staat de site in een submap,
+// dus na het bouwen zetten we die submap voor alle interne links, afbeeldingen en lettertypes.
+function basisPad() {
+  const fix = (s) =>
+    s
+      .replace(/\b(href|src|action|poster)="\/(?!\/)/g, `$1="${BASE}/`)
+      .replace(/\bsrcset="([^"]*)"/g, (_, v) => `srcset="${v.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE}/`)}"`)
+      .replace(/url\(\/(?!\/)/g, `url(${BASE}/`)
+      .replace(/`\/offerte\/bedankt\/`/g, `\`${BASE}/offerte/bedankt/\``);
+  async function walk(dir) {
+    for (const e of await readdir(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) await walk(p);
+      else if (/\.(html|css)$/.test(e.name)) await writeFile(p, fix(await readFile(p, 'utf8')));
+    }
+  }
+  return {
+    name: 'basis-pad',
+    hooks: {
+      'astro:build:done': async ({ dir }) => {
+        if (BASE) await walk(fileURLToPath(dir));
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: process.env.SITE_URL ?? 'https://buraks1990.github.io',
-  base: process.env.BASE_PATH ?? '/fixcleaning',
   trailingSlash: 'always',
+  build: { format: 'directory', inlineStylesheets: 'never' },
+  compressHTML: false,
+  integrations: [basisPad()],
 });

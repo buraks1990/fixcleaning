@@ -1,0 +1,21 @@
+---
+// Maakt van elke map in src/inhoud/ een pagina.
+// Tekst aanpassen? Open src/inhoud/<pagina>/main.html.
+import Base from '../layouts/Base.astro';
+
+const heads = import.meta.glob('../inhoud/**/head.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const mains = import.meta.glob('../inhoud/**/main.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const opties = import.meta.glob('../inhoud/**/opties.json', { import: 'default', eager: true }) as Record<string, { mbar: boolean }>;
+
+export function getStaticPaths() {
+  const files = import.meta.glob('../inhoud/**/main.html');
+  return Object.keys(files)
+    .map((p) => p.replace('../inhoud/', '').replace('/main.html', ''))
+    .filter((slug) => slug !== '404')
+    .map((slug) => ({ params: { slug: slug === 'index' ? undefined : slug }, props: { slug } }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const dir = `../inhoud/${slug}`;
+---
+<Base slug={slug} head={heads[`${dir}/head.html`]} main={mains[`${dir}/main.html`]} toonMbar={opties[`${dir}/opties.json`]?.mbar ?? true} />
