@@ -1,28 +1,52 @@
 ---
 // Gemeenschappelijke opbouw van elke pagina: header, inhoud en footer.
 // De HTML staat in src/parts/ (header, footer) en src/inhoud/<pagina>/ (head.html en main.html).
-import header from '../parts/header.html?raw';
-import footer from '../parts/footer.html?raw';
-import mbar from '../parts/mbar.html?raw';
-import organisatie from '../parts/organisatie-ldjson.html?raw';
+// Engelse versie: src/parts-en/ en src/inhoud-en/.
+import headerNl from '../parts/header.html?raw';
+import footerNl from '../parts/footer.html?raw';
+import mbarNl from '../parts/mbar.html?raw';
+import organisatieNl from '../parts/organisatie-ldjson.html?raw';
+import headerEn from '../parts-en/header.html?raw';
+import footerEn from '../parts-en/footer.html?raw';
+import mbarEn from '../parts-en/mbar.html?raw';
+import organisatieEn from '../parts-en/organisatie-ldjson.html?raw';
 
-interface Props { slug: string; head: string; main: string; toonMbar: boolean }
-const { slug, head, main, toonMbar } = Astro.props;
+interface Props { slug: string; head: string; main: string; toonMbar: boolean; lang?: 'nl' | 'en' }
+const { slug, head, main, toonMbar, lang = 'nl' } = Astro.props;
+const en = lang === 'en';
+const header = en ? headerEn : headerNl;
+const footer = en ? footerEn : footerNl;
+const mbar = en ? mbarEn : mbarNl;
+const organisatie = en ? organisatieEn : organisatieNl;
+const prefix = en ? '/en' : '';
 
 // Markeer het actieve menu-item (zoals op de originele site).
 const sectie = slug === 'index' ? '' : slug.split('/')[0];
-const nav = sectie
+let nav = sectie
   ? header.replace(
-      `<a href="/${sectie}/" data-astro-cid-nen7h5rs>`,
-      `<a href="/${sectie}/" aria-current="page" data-astro-cid-nen7h5rs>`
+      `<a href="${prefix}/${sectie}/" data-astro-cid-nen7h5rs>`,
+      `<a href="${prefix}/${sectie}/" aria-current="page" data-astro-cid-nen7h5rs>`
     )
   : header;
-const headHtml = head.replace('<!--ORGANISATIE-->', organisatie);
+
+// Taalknop rechtsboven in de donkere balk: NL | EN
+const pad = slug === 'index' ? '/' : `/${slug}/`;
+const taal = `<div class="taal" role="navigation" aria-label="${en ? 'Language' : 'Taal'}">`
+  + `<a href="${pad}" hreflang="nl" lang="nl"${en ? '' : ' aria-current="true"'}>NL</a>`
+  + `<span aria-hidden="true">|</span>`
+  + `<a href="/en${pad}" hreflang="en" lang="en"${en ? ' aria-current="true"' : ''}>EN</a></div>`;
+nav = nav.replace('</ul></div></div><header', `</ul>${taal}</div></div><header`);
+
+// Google: welke pagina's bij elkaar horen
+const alternates = `<link rel="alternate" hreflang="nl" href="https://fixcleaning.nl${pad}">`
+  + `<link rel="alternate" hreflang="en" href="https://fixcleaning.nl/en${pad}">`
+  + `<link rel="alternate" hreflang="x-default" href="https://fixcleaning.nl${pad}">`;
+const headHtml = head.replace('<!--ORGANISATIE-->', organisatie) + alternates;
 // Versienummer per build, zodat telefoons na een wijziging direct de nieuwe opmaak laden
 const versie = Date.now().toString(36);
 ---
 <!DOCTYPE html>
-<html lang="nl" data-astro-cid-hkbrpulz>
+<html lang={lang} data-astro-cid-hkbrpulz>
   <head><Fragment set:html={headHtml} /><link rel="stylesheet" href={`/aanpassingen.css?v=${versie}`} /><script is:inline src={`/adres-suggesties.js?v=${versie}`} defer></script></head>
   <body data-astro-cid-hkbrpulz>
     <Fragment set:html={nav} />

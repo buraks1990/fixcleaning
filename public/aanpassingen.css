@@ -83,3 +83,11 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 
 /* Offerteformulier: "Kies er één of meer." dik en blauw, zodat duidelijk is dat meerdere keuzes kunnen */
 .qw .qw__hint.qw__hint--meer { color: var(--cta, #007dba); font-weight: 700; }
+
+/* Taalknop NL | EN rechtsboven in de donkere balk */
+.top .top__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.taal { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: .82rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.taal a { color: rgba(255, 255, 255, .6); text-decoration: none; padding: 2px 4px; border-radius: 4px; }
+.taal a:hover { color: #fff; }
+.taal a[aria-current] { color: #fff; }
+.taal span { color: rgba(255, 255, 255, .35); }

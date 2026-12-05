@@ -17,7 +17,7 @@ function basisPad() {
       .replace(/\bsrcset="([^"]*)"/g, (_, v) => `srcset="${v.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE}/`)}"`)
       .replace(/url\(\/(?!\/)/g, `url(${BASE}/`)
       .replace(/(content="\d+;\s*url=)\/(?!\/)/gi, `$1${BASE}/`)
-      .replace(/`\/offerte\/bedankt\/`/g, `\`${BASE}/offerte/bedankt/\``);
+      .replace(/`\/(en\/)?offerte\/bedankt\/`/g, (_, en) => `\`${BASE}/${en || ''}offerte/bedankt/\``);
   async function walk(dir) {
     for (const e of await readdir(dir, { withFileTypes: true })) {
       const p = join(dir, e.name);
