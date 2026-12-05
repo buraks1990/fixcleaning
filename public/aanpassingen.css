@@ -80,3 +80,5 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 .stappen .stappen__list li { grid-template-columns: auto 1fr; column-gap: 12px; }
 .stappen .stappen__list li h3 { grid-column: 2; grid-row: 1; align-self: center; margin: 0; }
 .stappen .stappen__list li p { grid-column: 1 / -1; }
+/* stap 4 (Uitvoering en oplevering): groen nummer */
+.stappen .stappen__list li:last-child::before { background: #1fa34a; }
