@@ -36,12 +36,12 @@ const taal = `<div class="taal" role="navigation" aria-label="${en ? 'Language' 
   + `<span aria-hidden="true">|</span>`
   + `<a href="/en${pad}" hreflang="en" lang="en"${en ? ' aria-current="true"' : ''}>EN</a></div>`;
 nav = nav.replace('</ul></div></div><header', `</ul>${taal}</div></div><header`);
-// Ook in het uitklapmenu (mobiel en tablet), onderaan
+// Ook in het uitklapmenu (mobiel en tablet), bovenaan
 const taalMob = `<p class="caps mob__label" data-astro-cid-nen7h5rs>${en ? 'Language' : 'Taal'}</p>`
   + `<div class="taal-mob" role="navigation" aria-label="${en ? 'Language' : 'Taal'}">`
   + `<a href="${pad}" hreflang="nl" lang="nl"${en ? '' : ' aria-current="true"'}>Nederlands</a>`
   + `<a href="/en${pad}" hreflang="en" lang="en"${en ? ' aria-current="true"' : ''}>English</a></div>`;
-nav = nav.replace('</ul></div></div></header>', `</ul>${taalMob}</div></div></header>`);
+nav = nav.replace('<div class="mob" id="mobmenu" hidden data-astro-cid-nen7h5rs><div class="wrap" data-astro-cid-nen7h5rs>', `<div class="mob" id="mobmenu" hidden data-astro-cid-nen7h5rs><div class="wrap" data-astro-cid-nen7h5rs>${taalMob}`);
 
 // Google: welke pagina's bij elkaar horen
 const alternates = `<link rel="alternate" hreflang="nl" href="https://fixcleaning.nl${pad}">`
