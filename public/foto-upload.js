@@ -1,6 +1,6 @@
-// Optionele foto bij de offerte: controleert type en grootte (max. 10 MB) direct bij het kiezen.
+// Optionele foto bij de offerte: controleert type en grootte (max. 15 MB) direct bij het kiezen.
 (function () {
-  var MAX = 10 * 1024 * 1024;
+  var MAX = 15 * 1024 * 1024;
   document.addEventListener('change', function (e) {
     var input = e.target;
     if (!input.matches || !input.matches('input.foto-input')) return;
