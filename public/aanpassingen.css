@@ -80,3 +80,6 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 .stappen .stappen__list li { grid-template-columns: auto 1fr; column-gap: 12px; }
 .stappen .stappen__list li h3 { grid-column: 2; grid-row: 1; align-self: center; margin: 0; }
 .stappen .stappen__list li p { grid-column: 1 / -1; }
+
+/* Offerteformulier: "Kies er één of meer." dik en blauw, zodat duidelijk is dat meerdere keuzes kunnen */
+.qw .qw__hint.qw__hint--meer { color: var(--cta, #007dba); font-weight: 700; }
