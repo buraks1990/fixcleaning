@@ -65,3 +65,14 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
   color: var(--ink, #14213d); font-size: .97rem; line-height: 1.35;
 }
 .adres-lijst li:hover, .adres-lijst li.actief { background: #e8f3fa; color: var(--navy, #081c38); }
+
+/* "Van aanvraag tot oplevering": stapnummers */
+.stappen .stappen__list li { counter-increment: s; }
+.stappen .stappen__list li::before {
+  content: counter(s);
+  display: grid; place-items: center; justify-self: start;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--cta, #007dba); color: #fff;
+  font-family: var(--font-head); font-weight: 800; font-size: 1.05rem; line-height: 1;
+  margin-bottom: 4px;
+}
