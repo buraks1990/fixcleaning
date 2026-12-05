@@ -115,3 +115,14 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 .qw .foto-veld .foto-input:hover { border-color: var(--cta, #007dba); }
 .qw .foto-veld .foto-input::file-selector-button { margin-right: 12px; padding: 9px 16px; border: 0; border-radius: 8px; background: var(--navy, #0b2a4a); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .qw .foto-veld .foto-hint { margin-top: 6px; font-size: .85rem; color: var(--muted, #6b7a8c); }
+
+/* Adresveld: groen met vinkje als het adres klopt, rood met kruis als het niet klopt */
+.adres-icoon { position: absolute; right: 14px; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; display: none; pointer-events: none; background-repeat: no-repeat; background-position: center; background-size: 14px; }
+.adres-ok .adres-icoon { display: block; background-color: #1a9e55; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.adres-fout .adres-icoon { display: block; background-color: #d0302b; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E"); }
+.qw .adres-wrap.adres-ok input[name="Locatie"], .qw .adres-wrap.adres-fout input[name="Locatie"] { padding-right: 46px; }
+.qw .adres-wrap.adres-ok input[name="Locatie"] { border-color: #1a9e55; background: #f1fbf5; }
+.qw .adres-wrap.adres-fout input[name="Locatie"] { border-color: #d0302b; background: #fdf3f2; }
+.qw .adres-wrap.adres-ok input[name="Locatie"]:focus { box-shadow: 0 0 0 3px rgba(26, 158, 85, .25); }
+.qw .adres-wrap.adres-fout input[name="Locatie"]:focus { box-shadow: 0 0 0 3px rgba(208, 48, 43, .25); }
+.adres-melding { margin-top: 6px; color: #d0302b; font-size: .9rem; font-weight: 600; }

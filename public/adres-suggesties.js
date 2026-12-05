@@ -26,6 +26,49 @@
     let timer;
     let ctrl;
     let negeer = false;
+    let gekozen = '';
+
+    // Groen vinkje bij een geldig adres, rood kruis als het niet klopt
+    const en = (document.documentElement.lang || '').startsWith('en');
+    const icoon = document.createElement('span');
+    icoon.className = 'adres-icoon';
+    icoon.setAttribute('aria-hidden', 'true');
+    inp.insertAdjacentElement('afterend', icoon);
+    const melding = document.createElement('p');
+    melding.className = 'adres-melding';
+    melding.hidden = true;
+    melding.textContent = en ? 'Address not found. Please choose an address or town from the list.' : 'Adres niet gevonden. Kies een adres of plaats uit de lijst.';
+    melding.id = (inp.id || 'locatie') + '-melding';
+    icoon.insertAdjacentElement('afterend', melding);
+    const norm = (s) => s.toLowerCase().replace(/[\s,]+/g, ' ').trim();
+    const status = (s) => {
+      wrap.classList.toggle('adres-ok', s === 'ok');
+      wrap.classList.toggle('adres-fout', s === 'fout');
+      icoon.style.top = `${inp.offsetTop + inp.offsetHeight / 2}px`;
+      melding.hidden = s !== 'fout';
+      if (s === 'fout') { inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', melding.id); }
+      else { inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby'); }
+    };
+    const klopt = (waarde, docs) => {
+      const v = norm(waarde);
+      return docs.some((d) => {
+        const n = d.weergavenaam || '';
+        return norm(n) === v || norm(n.split(',')[0]) === v;
+      });
+    };
+    const controleer = () => {
+      const q = inp.value.trim();
+      if (!q) { status(''); return; }
+      if (q === gekozen) { status('ok'); return; }
+      const params = new URLSearchParams({ q, rows: '10', fq: 'type:(adres OR postcode OR weg OR woonplaats)' });
+      fetch(`${API}?${params}`)
+        .then((r) => r.json())
+        .then((j) => {
+          if (inp.value.trim() !== q) return;
+          status(klopt(q, (j.response && j.response.docs) || []) ? 'ok' : 'fout');
+        })
+        .catch(() => status(''));
+    };
 
     const sluit = () => {
       list.hidden = true;
@@ -56,6 +99,8 @@
 
     const kies = (i) => {
       inp.value = items[i];
+      gekozen = items[i];
+      status('ok');
       items = [];
       sluit();
       negeer = true;
@@ -80,6 +125,7 @@
     inp.addEventListener('input', () => {
       if (negeer) { negeer = false; return; }
       clearTimeout(timer);
+      status('');
       const q = inp.value.trim();
       if (q.length < 3) { items = []; sluit(); return; }
       timer = setTimeout(() => zoek(q), 200);
@@ -93,6 +139,6 @@
       else if (e.key === 'Escape') { sluit(); }
     });
 
-    inp.addEventListener('blur', () => setTimeout(sluit, 120));
+    inp.addEventListener('blur', () => setTimeout(() => { sluit(); controleer(); }, 120));
   }
 })();
