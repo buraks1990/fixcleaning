@@ -44,5 +44,6 @@ export default defineConfig({
   // Oude webadressen doorsturen naar de nieuwe
   redirects: {
     '/diensten/zonnepanelen-reinigen/': '/diensten/zonnepanelen-reiniging/',
+    '/diensten/dakpannen-reinigen/': '/diensten/dakpannen-reiniging/',
   },
 });
