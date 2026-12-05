@@ -99,3 +99,6 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 @media (width <= 1060px) { .top .taal { display: none; } }
 .taal-mob a { gap: 10px; }
 .taal-mob .vlag { flex: none; border-radius: 3px; box-shadow: 0 0 0 1px rgba(11, 27, 43, .15); }
+
+/* Werkgebied onder het logo in de footer */
+.ftr .ftr__brand .ftr__gebied { margin-top: 12px; color: #fff; font-weight: 700; }
