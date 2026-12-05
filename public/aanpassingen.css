@@ -61,7 +61,10 @@ body.home main > .hero::before {
   pointer-events: none; z-index: 3;
 }
 @media (width <= 900px) {
+  /* telefoon: foto in het originele formaat (16:10, niet ingezoomd), zonder donker verloop */
   body.home main > .hero { min-height: 0; }
-  body.home main > .hero .hero__wiper { aspect-ratio: auto; height: calc(62.5vw + var(--header-h)); }
   body.home main > .hero .hero__text { padding-top: 32px; }
+  body.home main > .hero::before { display: none; }
+  /* menuknop in de originele kleur, goed zichtbaar op de lichte lucht */
+  body.home .hdr:not(.is-solid):not(:has(.hdr__burger[aria-expanded="true"])) .hdr__burger { color: var(--navy); }
 }
