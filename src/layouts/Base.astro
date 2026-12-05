@@ -18,10 +18,12 @@ const nav = sectie
     )
   : header;
 const headHtml = head.replace('<!--ORGANISATIE-->', organisatie);
+// Versienummer per build, zodat telefoons na een wijziging direct de nieuwe opmaak laden
+const versie = Date.now().toString(36);
 ---
 <!DOCTYPE html>
 <html lang="nl" data-astro-cid-hkbrpulz>
-  <head><Fragment set:html={headHtml} /><link rel="stylesheet" href="/aanpassingen.css" /></head>
+  <head><Fragment set:html={headHtml} /><link rel="stylesheet" href={`/aanpassingen.css?v=${versie}`} /></head>
   <body data-astro-cid-hkbrpulz>
     <Fragment set:html={nav} />
     <Fragment set:html={main} />
