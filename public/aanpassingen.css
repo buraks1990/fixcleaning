@@ -1,0 +1,22 @@
+/* Eigen aanpassingen bovenop de originele opmaak */
+
+/* Offerteknop ook op mobiel en tablet, links van de menuknop */
+@media (width <= 1060px) {
+  .hdr .hdr__in { gap: 12px; }
+  .hdr .hdr__in .hdr__cta {
+    display: inline-flex;
+    margin-left: auto;
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: .95rem;
+    white-space: nowrap;
+  }
+  .hdr .hdr__in .hdr__burger { margin-left: 0; }
+}
+@media (width <= 420px) {
+  .hdr .hdr__in .hdr__cta { padding: 0 14px; }
+  .hdr__cta-extra { display: none; }
+}
+
+/* Normale woordafstand tussen "Offerte" en "aanvragen" in de headerknop */
+.hdr .hdr__in .hdr__cta { gap: .28em; }
