@@ -1,5 +1,24 @@
 /* Eigen aanpassingen bovenop de originele opmaak */
 
+/* Offerteknop ook op mobiel en tablet in de header, links van de menuknop */
+@media (width <= 1060px) {
+  .hdr .hdr__in { gap: 10px; }
+  .hdr .hdr__in .hdr__cta {
+    display: inline-flex;
+    margin-left: auto;
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: .92rem;
+    white-space: nowrap;
+  }
+  .hdr .hdr__in .hdr__burger { margin-left: 0; }
+}
+@media (width <= 380px) {
+  .hdr .hdr__in { gap: 6px; }
+  .hdr .hdr__in .hdr__cta { padding: 0 11px; font-size: .84rem; }
+  .hdr .hdr__in .hdr__burger { width: 46px; }
+}
+
 /* Onderbalk op mobiel: Bellen, Offerte, WhatsApp (tegels met icoon boven de tekst, maten als starinstallatie.nl) */
 .mbar.mbar--drie {
   grid-template-columns: repeat(3, 1fr);
