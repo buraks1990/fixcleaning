@@ -37,15 +37,16 @@
     const melding = document.createElement('p');
     melding.className = 'adres-melding';
     melding.hidden = true;
-    melding.textContent = en ? 'Address not found. Please choose an address or town from the list.' : 'Adres niet gevonden. Kies een adres of plaats uit de lijst.';
+    melding.textContent = en ? 'Please choose a full address from the list: street, house number, postcode and town.' : 'Kies een volledig adres uit de lijst: straat, huisnummer, postcode en plaats.';
     melding.id = (inp.id || 'locatie') + '-melding';
     icoon.insertAdjacentElement('afterend', melding);
     const norm = (s) => s.toLowerCase().replace(/[\s,]+/g, ' ').trim();
-    const status = (s) => {
+    const status = (s, toonMelding = true) => {
+      inp.setCustomValidity(s === 'fout' ? melding.textContent : '');
       wrap.classList.toggle('adres-ok', s === 'ok');
       wrap.classList.toggle('adres-fout', s === 'fout');
       icoon.style.top = `${inp.offsetTop + inp.offsetHeight / 2}px`;
-      melding.hidden = s !== 'fout';
+      melding.hidden = !(s === 'fout' && toonMelding);
       if (s === 'fout') { inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', melding.id); }
       else { inp.removeAttribute('aria-invalid'); inp.removeAttribute('aria-describedby'); }
     };
@@ -53,21 +54,22 @@
       const v = norm(waarde);
       return docs.some((d) => {
         const n = d.weergavenaam || '';
-        return norm(n) === v || norm(n.split(',')[0]) === v;
+        return norm(n) === v;
       });
     };
     const controleer = () => {
       const q = inp.value.trim();
       if (!q) { status(''); return; }
       if (q === gekozen) { status('ok'); return; }
-      const params = new URLSearchParams({ q, rows: '10', fq: 'type:(adres OR postcode OR weg OR woonplaats)' });
+      const params = new URLSearchParams({ q, rows: '10', fq: 'type:adres' });
       fetch(`${API}?${params}`)
         .then((r) => r.json())
         .then((j) => {
           if (inp.value.trim() !== q) return;
           status(klopt(q, (j.response && j.response.docs) || []) ? 'ok' : 'fout');
         })
-        .catch(() => status(''));
+        // Adressendienst onbereikbaar: accepteer alleen iets dat op een volledig adres lijkt (straat + nummer + postcode)
+        .catch(() => status(/[a-z].*\d.*\b\d{4}\s?[a-z]{2}\b/i.test(q) ? 'ok' : 'fout'));
     };
 
     const sluit = () => {
@@ -111,7 +113,7 @@
     const zoek = (q) => {
       if (ctrl) ctrl.abort();
       ctrl = new AbortController();
-      const params = new URLSearchParams({ q, rows: '6', fq: 'type:(adres OR postcode OR weg OR woonplaats)' });
+      const params = new URLSearchParams({ q, rows: '6', fq: 'type:adres' });
       fetch(`${API}?${params}`, { signal: ctrl.signal })
         .then((r) => r.json())
         .then((j) => {
@@ -125,7 +127,8 @@
     inp.addEventListener('input', () => {
       if (negeer) { negeer = false; return; }
       clearTimeout(timer);
-      status('');
+      const v = inp.value.trim();
+      status(!v ? '' : v === gekozen ? 'ok' : 'fout', false);
       const q = inp.value.trim();
       if (q.length < 3) { items = []; sluit(); return; }
       timer = setTimeout(() => zoek(q), 200);

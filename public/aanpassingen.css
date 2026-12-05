@@ -126,3 +126,5 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 .qw .adres-wrap.adres-ok input[name="Locatie"]:focus { box-shadow: 0 0 0 3px rgba(26, 158, 85, .25); }
 .qw .adres-wrap.adres-fout input[name="Locatie"]:focus { box-shadow: 0 0 0 3px rgba(208, 48, 43, .25); }
 .adres-melding { margin-top: 6px; color: #d0302b; font-size: .9rem; font-weight: 600; }
+/* Geen dubbele melding als het formulier zelf al de foutmelding toont */
+.adres-wrap:has(.err:not([hidden])) .adres-melding { display: none; }
