@@ -91,3 +91,9 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 .taal a:hover { color: #fff; }
 .taal a[aria-current] { color: #fff; }
 .taal span { color: rgba(255, 255, 255, .35); }
+
+/* Taalkeuze in het uitklapmenu; in de bovenbalk alleen op grote schermen */
+.taal-mob { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 0 24px; }
+.taal-mob a { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1.5px solid var(--line, #dfe5ec); border-radius: 12px; color: var(--ink, #0b1b2b); font-weight: 700; text-decoration: none; }
+.taal-mob a[aria-current] { background: var(--navy, #0b2a4a); border-color: var(--navy, #0b2a4a); color: #fff; }
+@media (width <= 1060px) { .top .taal { display: none; } }
