@@ -43,3 +43,10 @@
 
 /* Titel "Zie het verschil." op de homepagina ietsjes kleiner (origineel: clamp(2.8rem, 5.6vw, 5.4rem)) */
 main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
+
+/* Offerteformulier: keuzetegels altijd even breed, foto's even groot; lange woorden netjes afbreken */
+.qw .qw__opts .opt__txt { overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; min-width: 0; }
+.qw .qw__opts .opt { min-width: 0; }
+@media (width <= 560px) {
+  .qw .qw__opts:not(.qw__opts--txt) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
