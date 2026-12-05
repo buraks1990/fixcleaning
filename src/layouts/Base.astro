@@ -18,14 +18,18 @@ const nav = sectie
     )
   : header;
 const headHtml = head.replace('<!--ORGANISATIE-->', organisatie);
+const isHome = slug === 'index';
+// Homepagina: header transparant boven de foto, wit (0.8) zodra er gescrold wordt
+const scrollScript = `(()=>{const h=document.querySelector('.hdr');if(!h)return;const f=()=>h.classList.toggle('is-solid',scrollY>10);f();addEventListener('scroll',f,{passive:true});})();`;
 ---
 <!DOCTYPE html>
 <html lang="nl" data-astro-cid-hkbrpulz>
   <head><Fragment set:html={headHtml} /><link rel="stylesheet" href="/aanpassingen.css" /></head>
-  <body data-astro-cid-hkbrpulz>
+  <body data-astro-cid-hkbrpulz class:list={[{ home: isHome }]}>
     <Fragment set:html={nav} />
     <Fragment set:html={main} />
     <Fragment set:html={footer} />
     {toonMbar && <Fragment set:html={mbar} />}
+    {isHome && <script is:inline set:html={scrollScript} />}
   </body>
 </html>

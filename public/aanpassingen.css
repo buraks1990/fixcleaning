@@ -21,3 +21,52 @@
 .mbar--drie .mbar__bel { background: rgba(255,255,255,.12); color: #fff; }
 .mbar--drie .mbar__off { background: var(--cta, #007dba); color: #fff; }
 .mbar--drie .mbar__wa  { background: #25d366; color: #fff; }
+
+/* Wit logo alleen tonen op de transparante header van de homepagina */
+.hdr__logo .hdr__logo-wit { display: none; }
+
+/* Homepagina: transparante header boven de schuiffoto */
+body.home .hdr {
+  background: transparent;
+  border-bottom-color: transparent;
+  transition: background-color .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+}
+body.home .hdr.is-solid {
+  background: rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--line);
+}
+/* menu open: effen wit en geen vervaging (anders wordt het uitklapmenu afgekapt) */
+body.home .hdr:has(.hdr__burger[aria-expanded="true"]) {
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: var(--line);
+}
+/* witte kleuren zolang de header transparant is */
+body.home .hdr:not(.is-solid):not(:has(.hdr__burger[aria-expanded="true"])) .hdr__logo .hdr__logo-std { display: none; }
+body.home .hdr:not(.is-solid):not(:has(.hdr__burger[aria-expanded="true"])) .hdr__logo .hdr__logo-wit { display: block; }
+body.home .hdr:not(.is-solid) .hdr__nav > ul > li > a,
+body.home .hdr:not(.is-solid) .hdr__nav > ul > li > a:hover { color: #fff; }
+body.home .hdr:not(.is-solid) .hdr__nav > ul > li > a svg { color: rgba(255, 255, 255, .75); }
+body.home .hdr:not(.is-solid):not(:has(.hdr__burger[aria-expanded="true"])) .hdr__burger { color: #fff; }
+
+/* schuiffoto begint achter de header */
+body.home main > .hero {
+  margin-top: calc(-1 * var(--header-h));
+  min-height: min(100svh, calc(820px + var(--header-h)));
+}
+body.home main > .hero .hero__text { padding-top: calc(var(--header-h) + clamp(24px, 4vw, 56px)); }
+/* donkere verloop bovenin, zodat logo en menu leesbaar blijven op de foto */
+body.home main > .hero::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0;
+  height: calc(var(--header-h) + 48px);
+  background: linear-gradient(rgba(6, 20, 41, .6), rgba(6, 20, 41, 0));
+  pointer-events: none; z-index: 3;
+}
+@media (width <= 900px) {
+  body.home main > .hero { min-height: 0; }
+  body.home main > .hero .hero__wiper { aspect-ratio: auto; height: calc(62.5vw + var(--header-h)); }
+  body.home main > .hero .hero__text { padding-top: 32px; }
+}
