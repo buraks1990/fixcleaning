@@ -45,5 +45,6 @@ export default defineConfig({
   redirects: {
     '/diensten/zonnepanelen-reinigen/': '/diensten/zonnepanelen-reiniging/',
     '/diensten/dakpannen-reinigen/': '/diensten/dakpannen-reiniging/',
+    '/diensten/drone-bewassing/': '/diensten/drone-reiniging/',
   },
 });
