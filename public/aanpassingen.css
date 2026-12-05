@@ -1,5 +1,13 @@
 /* Eigen aanpassingen bovenop de originele opmaak */
 
+/* Header iets korter en logo iets kleiner */
+:root { --header-h: 84px; }
+.hdr .hdr__in .hdr__logo img { width: 78px; }
+@media (width <= 760px) {
+  :root { --header-h: 66px; }
+  .hdr .hdr__in .hdr__logo img { width: 62px; }
+}
+
 /* Offerteknop ook op mobiel en tablet in de header, links van de menuknop */
 @media (width <= 1060px) {
   .hdr .hdr__in { gap: 10px; }
