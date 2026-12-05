@@ -105,3 +105,7 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 
 /* Footer onderregel: Copyright en Privacy naast elkaar */
 .ftr .ftr__links { display: inline-flex; gap: 20px; flex-wrap: wrap; }
+
+/* Offerte: lange woorden in vragen (zoals meerjarenonderhoudsplan) afbreken op smalle schermen */
+.qw .qw__screen { min-width: 0; }
+.qw .qw__q { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
