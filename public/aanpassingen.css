@@ -65,3 +65,6 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
   color: var(--ink, #14213d); font-size: .97rem; line-height: 1.35;
 }
 .adres-lijst li:hover, .adres-lijst li.actief { background: #e8f3fa; color: var(--navy, #081c38); }
+
+/* Tekst onder "Zie het verschil." iets witter (origineel: #a9b6c8) */
+main .hero .hero__text .lead { color: #cfd9e6; }
