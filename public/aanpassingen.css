@@ -22,9 +22,6 @@
 .mbar--drie .mbar__off { background: var(--cta, #007dba); color: #fff; }
 .mbar--drie .mbar__wa  { background: #25d366; color: #fff; }
 
-/* Wit logo alleen tonen op de transparante header van de homepagina */
-.hdr__logo .hdr__logo-wit { display: none; }
-
 /* Homepagina: transparante header boven de schuiffoto */
 body.home .hdr {
   background: transparent;
@@ -44,9 +41,7 @@ body.home .hdr:has(.hdr__burger[aria-expanded="true"]) {
   backdrop-filter: none;
   border-bottom-color: var(--line);
 }
-/* witte kleuren zolang de header transparant is */
-body.home .hdr:not(.is-solid):not(:has(.hdr__burger[aria-expanded="true"])) .hdr__logo .hdr__logo-std { display: none; }
-body.home .hdr:not(.is-solid):not(:has(.hdr__burger[aria-expanded="true"])) .hdr__logo .hdr__logo-wit { display: block; }
+/* witte menukleuren zolang de header transparant is (logo blijft origineel) */
 body.home .hdr:not(.is-solid) .hdr__nav > ul > li > a,
 body.home .hdr:not(.is-solid) .hdr__nav > ul > li > a:hover { color: #fff; }
 body.home .hdr:not(.is-solid) .hdr__nav > ul > li > a svg { color: rgba(255, 255, 255, .75); }
