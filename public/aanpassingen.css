@@ -109,3 +109,9 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 /* Offerte: lange woorden in vragen (zoals meerjarenonderhoudsplan) afbreken op smalle schermen */
 .qw .qw__screen { min-width: 0; }
 .qw .qw__q { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+
+/* Optionele foto-upload in het offerteformulier */
+.qw .foto-veld .foto-input { display: block; width: 100%; padding: 14px; border: 1.5px dashed var(--line, #c9d3de); border-radius: 12px; background: #f7f9fb; font: inherit; font-size: .95rem; color: var(--ink-2, #33475b); cursor: pointer; }
+.qw .foto-veld .foto-input:hover { border-color: var(--cta, #007dba); }
+.qw .foto-veld .foto-input::file-selector-button { margin-right: 12px; padding: 9px 16px; border: 0; border-radius: 8px; background: var(--navy, #0b2a4a); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.qw .foto-veld .foto-hint { margin-top: 6px; font-size: .85rem; color: var(--muted, #6b7a8c); }
