@@ -39,8 +39,8 @@ nav = nav.replace('</ul></div></div><header', `</ul>${taal}</div></div><header`)
 // Ook in het uitklapmenu (mobiel en tablet), bovenaan
 const taalMob = `<p class="caps mob__label" data-astro-cid-nen7h5rs>${en ? 'Language' : 'Taal'}</p>`
   + `<div class="taal-mob" role="navigation" aria-label="${en ? 'Language' : 'Taal'}">`
-  + `<a href="${pad}" hreflang="nl" lang="nl"${en ? '' : ' aria-current="true"'}>Nederlands</a>`
-  + `<a href="/en${pad}" hreflang="en" lang="en"${en ? ' aria-current="true"' : ''}>English</a></div>`;
+  + `<a href="${pad}" hreflang="nl" lang="nl"${en ? '' : ' aria-current="true"'}><svg class="vlag" viewBox="0 0 9 6" width="24" height="16" aria-hidden="true"><rect width="9" height="6" fill="#21468B"/><rect width="9" height="4" fill="#fff"/><rect width="9" height="2" fill="#AE1C28"/></svg>NL</a>`
+  + `<a href="/en${pad}" hreflang="en" lang="en"${en ? ' aria-current="true"' : ''}><svg class="vlag" viewBox="0 0 60 30" width="24" height="16" preserveAspectRatio="none" aria-hidden="true"><clipPath id="vlag-uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#vlag-uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>EN</a></div>`;
 nav = nav.replace('<div class="mob" id="mobmenu" hidden data-astro-cid-nen7h5rs><div class="wrap" data-astro-cid-nen7h5rs>', `<div class="mob" id="mobmenu" hidden data-astro-cid-nen7h5rs><div class="wrap" data-astro-cid-nen7h5rs>${taalMob}`);
 
 // Google: welke pagina's bij elkaar horen

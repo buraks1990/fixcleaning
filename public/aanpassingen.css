@@ -97,3 +97,5 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 .taal-mob a { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1.5px solid var(--line, #dfe5ec); border-radius: 12px; color: var(--ink, #0b1b2b); font-weight: 700; text-decoration: none; }
 .taal-mob a[aria-current] { background: var(--navy, #0b2a4a); border-color: var(--navy, #0b2a4a); color: #fff; }
 @media (width <= 1060px) { .top .taal { display: none; } }
+.taal-mob a { gap: 10px; }
+.taal-mob .vlag { flex: none; border-radius: 3px; box-shadow: 0 0 0 1px rgba(11, 27, 43, .15); }
