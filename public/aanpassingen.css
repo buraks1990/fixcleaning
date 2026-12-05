@@ -131,3 +131,5 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 
 /* Rood sterretje bij verplichte velden */
 .verplicht { color: #d0302b; font-weight: 700; }
+/* Organisatie is optioneel voor particulieren: dan geen sterretje */
+.label:has([data-org-opt]:not([hidden])) .verplicht { display: none; }
