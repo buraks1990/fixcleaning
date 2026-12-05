@@ -16,6 +16,7 @@ function basisPad() {
       .replace(/\b(href|src|action|poster)="\/(?!\/)/g, `$1="${BASE}/`)
       .replace(/\bsrcset="([^"]*)"/g, (_, v) => `srcset="${v.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE}/`)}"`)
       .replace(/url\(\/(?!\/)/g, `url(${BASE}/`)
+      .replace(/(content="\d+;\s*url=)\/(?!\/)/gi, `$1${BASE}/`)
       .replace(/`\/offerte\/bedankt\/`/g, `\`${BASE}/offerte/bedankt/\``);
   async function walk(dir) {
     for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -40,4 +41,8 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'never' },
   compressHTML: false,
   integrations: [basisPad()],
+  // Oude webadressen doorsturen naar de nieuwe
+  redirects: {
+    '/diensten/zonnepanelen-reinigen/': '/diensten/zonnepanelen-reiniging/',
+  },
 });
