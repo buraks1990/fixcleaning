@@ -50,3 +50,18 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 @media (width <= 560px) {
   .qw .qw__opts:not(.qw__opts--txt) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Adressuggesties onder het veld "Adres of plaats" */
+.adres-wrap { position: relative; }
+.adres-lijst {
+  position: absolute; left: 0; right: 0; z-index: 30;
+  margin: 0; padding: 6px 0; list-style: none;
+  background: #fff; border: 1.5px solid #b9c4d0; border-radius: var(--radius, 10px);
+  box-shadow: 0 12px 28px rgba(8, 28, 56, .16);
+  max-height: 280px; overflow-y: auto;
+}
+.adres-lijst li {
+  padding: 10px 14px; cursor: pointer;
+  color: var(--ink, #14213d); font-size: .97rem; line-height: 1.35;
+}
+.adres-lijst li:hover, .adres-lijst li.actief { background: #e8f3fa; color: var(--navy, #081c38); }
