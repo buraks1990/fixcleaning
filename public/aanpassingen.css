@@ -143,3 +143,7 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 
 /* Homepage, schuifkaarten op mobiel: alleen titel en "Bekijk de aanpak" */
 @media (width <= 900px) { main .wie .tiles .tile .tile__haak { display: none; } }
+
+/* Footer: logo-blok op een wit vlak met zwarte tekst */
+.ftr .ftr__brand { background: #fff; color: #111; padding: 24px; border-radius: 16px; align-self: start; }
+.ftr .ftr__brand.ftr__brand p, .ftr .ftr__brand.ftr__brand .ftr__gebied { color: #111; }
