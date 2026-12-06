@@ -166,3 +166,8 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 
 /* Homepage, schuifkaarten op mobiel: blauw vlak overal even hoog, ongeacht de lengte van de titel */
 @media (width <= 900px) { main .wie .tiles .tile .tile__body { min-height: 138px; align-content: space-between; } }
+/* Foto stopt bij de bovenkant van het blauwe vlak (geen foto achter het blauw) */
+@media (width <= 900px) {
+  main .wie .tiles .tile .tile__img, main .wie .tiles .tile .tile__shade { height: calc(100% - 138px); bottom: auto; transform: none; }
+  main .wie .tiles .tile .tile__body { background: var(--navy-900, #081c38); }
+}
