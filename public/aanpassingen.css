@@ -174,3 +174,5 @@ main .wie .tiles .tile .tile__body { position: relative; inset: auto; flex: none
 
 /* Computer: smalle kaarten even hoog blauw vlak, zodat de foto's op dezelfde hoogte stoppen */
 @media (width > 900px) { main .wie .tiles .tile .tile__body { min-height: 128px; } }
+/* Computer: schuifkaarten iets lager (was 440–600 px) */
+@media (width > 900px) { main .wie .tiles.tiles { height: clamp(380px, 36vw, 480px); } }
