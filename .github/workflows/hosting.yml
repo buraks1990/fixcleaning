@@ -55,7 +55,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           DOEL="${SFTP_PATH:-httpdocs}"
-          lftp -e "set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; \
+          lftp -e "set dns:order inet; set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 30; \
             open --env-password -u \"$SFTP_USER\" sftp://$SFTP_HOST; \
             mirror -R --parallel=4 --ignore-time --verbose=1 dist/_astro $DOEL/_astro; \
             mirror -R --parallel=4 --verbose=1 -x '^_astro/' dist $DOEL; \
