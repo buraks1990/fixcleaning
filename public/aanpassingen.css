@@ -146,7 +146,7 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 
 /* Paginatitels: lange woorden (zoals Opleverschoonmaak) niet over de foto laten lopen */
 .ph .ph__text { min-width: 0; }
-.ph .ph__text .h1 { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+.ph .ph__text .h1 { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 14 7 6; -webkit-hyphenate-limit-before: 7; -webkit-hyphenate-limit-after: 6; }
 
 /* FAQ niet in het hoofdmenu op de computer (wel in het uitklapmenu en de footer) */
 .hdr .hdr__nav li:has(> a[href*="/veelgestelde-vragen/"]) { display: none; }
