@@ -176,3 +176,7 @@ main .wie .tiles .tile .tile__body { position: relative; inset: auto; flex: none
 @media (width > 900px) { main .wie .tiles .tile .tile__body { min-height: 128px; } }
 /* Computer: schuifkaarten iets lager (was 440–600 px) */
 @media (width > 900px) { main .wie .tiles.tiles { height: clamp(380px, 36vw, 480px); } }
+
+/* Homepage: knop naar de FAQ onder de vragen */
+.faqsec .faq-meer { grid-column: -2 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 8px; }
+.faqsec .faq-meer p { margin: 0; color: var(--ink-2, #33475b); font-size: 1.02rem; }
