@@ -165,4 +165,4 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 
 
 /* Homepage, schuifkaarten op mobiel: blauw vlak overal even hoog, ongeacht de lengte van de titel */
-@media (width <= 900px) { main .wie .tiles .tile .tile__body { min-height: 138px; align-content: end; } }
+@media (width <= 900px) { main .wie .tiles .tile .tile__body { min-height: 138px; align-content: space-between; } }
