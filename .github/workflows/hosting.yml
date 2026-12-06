@@ -1,11 +1,7 @@
-name: Website uploaden naar eigen hosting (fixcleaning.nl)
+name: Website klaarzetten voor eigen hosting (branch live)
 
-# Bouwt de site voor https://fixcleaning.nl en zet hem via SFTP in de map httpdocs.
-# Nodig (Settings -> Secrets and variables -> Actions -> New repository secret):
-#   SFTP_HOST      bijv. fixcleaning.nl of de servernaam uit Plesk
-#   SFTP_USER      de SSH/SFTP-gebruikersnaam
-#   SFTP_PASSWORD  het wachtwoord (alleen GitHub kan dit lezen)
-#   SFTP_PATH      (optioneel) map op de server, standaard: httpdocs
+# Bouwt de site voor https://fixcleaning.nl en zet het resultaat in de branch "live".
+# Plesk (Websites & Domains -> Git) haalt die branch op via een webhook en zet hem in httpdocs.
 
 on:
   push:
@@ -13,54 +9,42 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: hosting
   cancel-in-progress: false
 
 jobs:
-  upload:
+  live:
     runs-on: ubuntu-latest
-    env:
-      SFTP_HOST: ${{ secrets.SFTP_HOST }}
-      SFTP_USER: ${{ secrets.SFTP_USER }}
-      LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-      SFTP_PATH: ${{ secrets.SFTP_PATH }}
     steps:
-      - name: Controleren of de inloggegevens zijn ingesteld
-        id: check
-        run: |
-          if [ -z "$SFTP_HOST" ] || [ -z "$SFTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
-            echo "Geen SFTP-gegevens ingesteld; uploaden overgeslagen."
-            echo "klaar=nee" >> "$GITHUB_OUTPUT"
-          else
-            echo "klaar=ja" >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.check.outputs.klaar == 'ja'
-        uses: actions/checkout@v4
-      - if: steps.check.outputs.klaar == 'ja'
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - if: steps.check.outputs.klaar == 'ja'
-        run: npm install
-      - if: steps.check.outputs.klaar == 'ja'
-        run: npm run build
+      - run: npm install
+      - run: npm run build
         env:
           BASE_PATH: /
           SITE_URL: https://fixcleaning.nl
-      - if: steps.check.outputs.klaar == 'ja'
-        name: Uploaden via SFTP
+      - name: Gebouwde site in branch live zetten
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-          DOEL="${SFTP_PATH:-httpdocs}"
-          HOST="$(echo "$SFTP_HOST" | sed -E 's#^[a-z]+://##; s#/.*$##' | tr -d '[:space:]')"
-          IP4="$(getent ahostsv4 "$HOST" | awk 'NR==1{print $1}')"
-          echo "IPv4-adres gevonden: ${IP4:+ja}${IP4:-nee}"
-          if timeout 10 bash -c "</dev/tcp/${IP4:-$HOST}/22" 2>/dev/null; then echo "Poort 22 (SFTP) bereikbaar"; else echo "Poort 22 (SFTP) NIET bereikbaar vanaf GitHub"; fi
-          lftp -e "set dns:order inet; set sftp:connect-program \"ssh -a -x -4 -o StrictHostKeyChecking=accept-new\"; set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 30; \
-            open --env-password -u \"$SFTP_USER\" sftp://$HOST; \
-            mirror -R --parallel=4 --ignore-time --verbose=1 dist/_astro $DOEL/_astro; \
-            mirror -R --parallel=4 --verbose=1 -x '^_astro/' dist $DOEL; \
-            bye"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv dist /tmp/site
+          if git ls-remote --exit-code --heads origin live >/dev/null; then
+            git fetch origin live
+            git worktree add /tmp/live live
+          else
+            git worktree add --orphan -b live /tmp/live
+          fi
+          cd /tmp/live
+          git rm -rq --ignore-unmatch . || true
+          cp -a /tmp/site/. .
+          git add -A
+          if git diff --cached --quiet; then echo "Geen wijzigingen"; exit 0; fi
+          git commit -q -m "Site voor fixcleaning.nl (${GITHUB_SHA::7})"
+          git push origin live
