@@ -162,7 +162,7 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 .qw .foto-bezig .foto-input { opacity: .6; cursor: progress; }
 /* Verborgen veld tegen spamrobots */
 .hp-veld { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
-/* Homepage, schuifkaarten op mobiel: kleinere titel en overal even hoog (ruimte voor 2 regels) */
-@media (width <= 900px) {
-  main .wie .tiles .tile .tile__naam, main .wie .tiles.tiles:not(:hover):not(:focus-within) .tile.tile:first-child .tile__naam.tile__naam, main .wie .tiles .tile.tile:hover .tile__naam.tile__naam, main .wie .tiles .tile.tile:focus-within .tile__naam.tile__naam { font-size: 1.12rem; line-height: 1.25; min-height: 2.5em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; align-content: end; }
-}
+
+
+/* Homepage, schuifkaarten op mobiel: blauw vlak overal even hoog, ongeacht de lengte van de titel */
+@media (width <= 900px) { main .wie .tiles .tile .tile__body { min-height: 138px; align-content: end; } }
