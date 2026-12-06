@@ -4,9 +4,9 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// GitHub Pages: https://buraks1990.github.io/fixcleaning/
-// Eigen domein (bijv. fixcleaning.nl)? Zet BASE_PATH=/ (zie README).
-const BASE = (process.env.BASE_PATH ?? '/fixcleaning').replace(/\/$/, '');
+// Live op het eigen domein https://fixcleaning.nl (GitHub Pages met eigen domein), dus geen submap.
+// Weer in een submap publiceren (bijv. buraks1990.github.io/fixcleaning)? Zet BASE_PATH=/fixcleaning.
+const BASE = (process.env.BASE_PATH ?? '').replace(/\/$/, '');
 
 // De pagina's gebruiken links als "/diensten/". Op GitHub Pages staat de site in een submap,
 // dus na het bouwen zetten we die submap voor alle interne links, afbeeldingen en lettertypes.
@@ -36,7 +36,7 @@ function basisPad() {
 }
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://buraks1990.github.io',
+  site: process.env.SITE_URL ?? 'https://fixcleaning.nl',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'never' },
   compressHTML: false,
