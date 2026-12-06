@@ -55,8 +55,12 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           DOEL="${SFTP_PATH:-httpdocs}"
-          lftp -e "set dns:order inet; set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 30; \
-            open --env-password -u \"$SFTP_USER\" sftp://$SFTP_HOST; \
+          HOST="$(echo "$SFTP_HOST" | sed -E 's#^[a-z]+://##; s#/.*$##' | tr -d '[:space:]')"
+          IP4="$(getent ahostsv4 "$HOST" | awk 'NR==1{print $1}')"
+          echo "IPv4-adres gevonden: ${IP4:+ja}${IP4:-nee}"
+          if timeout 10 bash -c "</dev/tcp/${IP4:-$HOST}/22" 2>/dev/null; then echo "Poort 22 (SFTP) bereikbaar"; else echo "Poort 22 (SFTP) NIET bereikbaar vanaf GitHub"; fi
+          lftp -e "set dns:order inet; set sftp:connect-program \"ssh -a -x -4 -o StrictHostKeyChecking=accept-new\"; set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 30; \
+            open --env-password -u \"$SFTP_USER\" sftp://$HOST; \
             mirror -R --parallel=4 --ignore-time --verbose=1 dist/_astro $DOEL/_astro; \
             mirror -R --parallel=4 --verbose=1 -x '^_astro/' dist $DOEL; \
             bye"
