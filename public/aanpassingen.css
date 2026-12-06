@@ -166,8 +166,11 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 
 /* Homepage, schuifkaarten op mobiel: blauw vlak overal even hoog, ongeacht de lengte van de titel */
 @media (width <= 900px) { main .wie .tiles .tile .tile__body { min-height: 138px; align-content: space-between; } }
-/* Foto stopt bij de bovenkant van het blauwe vlak (geen foto achter het blauw) */
-@media (width <= 900px) {
-  main .wie .tiles .tile .tile__img, main .wie .tiles .tile .tile__shade { height: calc(100% - 138px); bottom: auto; transform: none; }
-  main .wie .tiles .tile .tile__body { background: var(--navy-900, #081c38); }
-}
+/* Schuifkaarten (mobiel en computer): foto stopt bij de bovenkant van het blauwe vlak, geen foto achter het blauw */
+main .wie .tiles .tile > a { display: flex; flex-direction: column; }
+main .wie .tiles .tile .tile__img { position: relative; inset: auto; flex: 1 1 0; height: 0; min-height: 0; transform: none; }
+main .wie .tiles .tile .tile__shade { display: none; }
+main .wie .tiles .tile .tile__body { position: relative; inset: auto; flex: none; background: var(--navy-900, #081c38); }
+
+/* Computer: smalle kaarten even hoog blauw vlak, zodat de foto's op dezelfde hoogte stoppen */
+@media (width > 900px) { main .wie .tiles .tile .tile__body { min-height: 128px; } }
