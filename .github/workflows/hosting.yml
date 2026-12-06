@@ -1,0 +1,62 @@
+name: Website uploaden naar eigen hosting (fixcleaning.nl)
+
+# Bouwt de site voor https://fixcleaning.nl en zet hem via SFTP in de map httpdocs.
+# Nodig (Settings -> Secrets and variables -> Actions -> New repository secret):
+#   SFTP_HOST      bijv. fixcleaning.nl of de servernaam uit Plesk
+#   SFTP_USER      de SSH/SFTP-gebruikersnaam
+#   SFTP_PASSWORD  het wachtwoord (alleen GitHub kan dit lezen)
+#   SFTP_PATH      (optioneel) map op de server, standaard: httpdocs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosting
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      SFTP_HOST: ${{ secrets.SFTP_HOST }}
+      SFTP_USER: ${{ secrets.SFTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+      SFTP_PATH: ${{ secrets.SFTP_PATH }}
+    steps:
+      - name: Controleren of de inloggegevens zijn ingesteld
+        id: check
+        run: |
+          if [ -z "$SFTP_HOST" ] || [ -z "$SFTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "Geen SFTP-gegevens ingesteld; uploaden overgeslagen."
+            echo "klaar=nee" >> "$GITHUB_OUTPUT"
+          else
+            echo "klaar=ja" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.klaar == 'ja'
+        uses: actions/checkout@v4
+      - if: steps.check.outputs.klaar == 'ja'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.check.outputs.klaar == 'ja'
+        run: npm install
+      - if: steps.check.outputs.klaar == 'ja'
+        run: npm run build
+        env:
+          BASE_PATH: /
+          SITE_URL: https://fixcleaning.nl
+      - if: steps.check.outputs.klaar == 'ja'
+        name: Uploaden via SFTP
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          DOEL="${SFTP_PATH:-httpdocs}"
+          lftp -e "set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; \
+            open --env-password -u \"$SFTP_USER\" sftp://$SFTP_HOST; \
+            mirror -R --parallel=4 --ignore-time --verbose=1 dist/_astro $DOEL/_astro; \
+            mirror -R --parallel=4 --verbose=1 -x '^_astro/' dist $DOEL; \
+            bye"

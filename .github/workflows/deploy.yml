@@ -28,6 +28,8 @@ jobs:
           # GitHub Pages: de site staat in de submap /fixcleaning (fixcleaning.nl zelf draait op Plesk)
           BASE_PATH: /fixcleaning
           SITE_URL: https://buraks1990.github.io
+      - name: Serverbestanden weglaten (alleen voor de eigen hosting)
+        run: rm -f dist/verzenden.php dist/.user.ini dist/.htaccess
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
