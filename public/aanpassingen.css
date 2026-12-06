@@ -143,3 +143,7 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 
 /* Homepage, schuifkaarten op mobiel: alleen titel en "Bekijk de aanpak" */
 @media (width <= 900px) { main .wie .tiles .tile .tile__haak { display: none; } }
+
+/* Paginatitels: lange woorden (zoals Opleverschoonmaak) niet over de foto laten lopen */
+.ph .ph__text { min-width: 0; }
+.ph .ph__text .h1 { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
