@@ -24,6 +24,10 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
+        env:
+          # GitHub Pages: de site staat in de submap /fixcleaning (fixcleaning.nl zelf draait op Plesk)
+          BASE_PATH: /fixcleaning
+          SITE_URL: https://buraks1990.github.io
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
