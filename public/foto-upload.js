@@ -1,7 +1,7 @@
-// Foto's bij de offerte: max. 5 foto's, max. 15 MB per foto en max. 70 MB samen.
+// Fotos bij de offerte: max. 10 fotos, max. 15 MB per foto en max. 150 MB samen.
 // Foto's worden in de browser verkleind (max. 2560 px, JPEG) zodat er geen enorme bestanden worden verstuurd.
 (function () {
-  var MAX_AANTAL = 5, MAX_FOTO = 15 * 1024 * 1024, MAX_TOTAAL = 70 * 1024 * 1024, MAX_PX = 2560;
+  var MAX_AANTAL = 10, MAX_FOTO = 15 * 1024 * 1024, MAX_TOTAAL = 150 * 1024 * 1024, MAX_PX = 2560;
   var isFoto = function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name); };
   var mb = function (b) { return (b / 1048576).toFixed(1).replace('.', ',') + ' MB'; };
 
