@@ -1,0 +1,29 @@
+# Instellingen voor de Plesk/LiteSpeed-server van fixcleaning.nl
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Altijd via https
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # www.fixcleaning.nl doorsturen naar fixcleaning.nl
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  # Oude adressen van hernoemde diensten
+  RewriteRule ^(en/)?diensten/zonnepanelen-reinigen/?$ /$1diensten/zonnepanelen-reiniging/ [L,R=301]
+  RewriteRule ^(en/)?diensten/dakpannen-reinigen/?$ /$1diensten/dakpannen-reiniging/ [L,R=301]
+  RewriteRule ^(en/)?diensten/drone-bewassing/?$ /$1diensten/drone-reiniging/ [L,R=301]
+</IfModule>
+
+# Afbeeldingen en opmaak langer bewaren in de browser (sneller laden)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

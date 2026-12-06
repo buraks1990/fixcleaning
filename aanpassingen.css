@@ -1,0 +1,186 @@
+/* Eigen aanpassingen bovenop de originele opmaak */
+
+/* Offerteknop ook op mobiel en tablet in de header, links van de menuknop */
+@media (width <= 1060px) {
+  .hdr .hdr__in { gap: 10px; }
+  .hdr .hdr__in .hdr__cta {
+    display: inline-flex;
+    margin-left: auto;
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: .92rem;
+    white-space: nowrap;
+  }
+  .hdr .hdr__in .hdr__burger { margin-left: 0; }
+}
+@media (width <= 380px) {
+  .hdr .hdr__in { gap: 6px; }
+  .hdr .hdr__in .hdr__cta { padding: 0 11px; font-size: .84rem; }
+  .hdr .hdr__in .hdr__burger { width: 46px; }
+}
+
+/* Onderbalk op mobiel: Bellen, Offerte, WhatsApp (tegels met icoon boven de tekst, maten als starinstallatie.nl) */
+.mbar.mbar--drie {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: var(--navy-950, #061429);
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.mbar--drie .mbar__knop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; min-height: 48px; padding: 6px 4px;
+  border-radius: 12px;
+  font-family: var(--font-body, "Figtree", system-ui, sans-serif); font-weight: 700; font-size: 12px; line-height: 1;
+  text-decoration: none; white-space: nowrap;
+  transition: filter .2s;
+}
+.mbar--drie .mbar__knop svg { width: 20px; height: 20px; flex: none; }
+.mbar--drie .mbar__knop:active { filter: brightness(.9); }
+.mbar--drie .mbar__bel { background: rgba(255,255,255,.12); color: #fff; }
+.mbar--drie .mbar__off { background: var(--cta, #007dba); color: #fff; }
+.mbar--drie .mbar__wa  { background: #25d366; color: #fff; }
+
+/* Titel "Zie het verschil." op de homepagina ietsjes kleiner (origineel: clamp(2.8rem, 5.6vw, 5.4rem)) */
+main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
+
+/* Offerteformulier: keuzetegels altijd even breed, foto's even groot; lange woorden netjes afbreken */
+.qw .qw__opts .opt__txt { overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; min-width: 0; }
+.qw .qw__opts .opt { min-width: 0; }
+@media (width <= 560px) {
+  .qw .qw__opts:not(.qw__opts--txt) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Adressuggesties onder het veld "Adres of plaats" */
+.adres-wrap { position: relative; }
+.adres-lijst {
+  position: absolute; left: 0; right: 0; z-index: 30;
+  margin: 0; padding: 6px 0; list-style: none;
+  background: #fff; border: 1.5px solid #b9c4d0; border-radius: var(--radius, 10px);
+  box-shadow: 0 12px 28px rgba(8, 28, 56, .16);
+  max-height: 280px; overflow-y: auto;
+}
+.adres-lijst li {
+  padding: 10px 14px; cursor: pointer;
+  color: var(--ink, #14213d); font-size: .97rem; line-height: 1.35;
+}
+.adres-lijst li:hover, .adres-lijst li.actief { background: #e8f3fa; color: var(--navy, #081c38); }
+
+/* "Van aanvraag tot oplevering": stapnummers */
+.stappen .stappen__list li { counter-increment: s; }
+.stappen .stappen__list li::before {
+  content: counter(s);
+  display: grid; place-items: center; justify-self: start;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--cta, #007dba); color: #fff;
+  font-family: var(--font-head); font-weight: 800; font-size: 1.05rem; line-height: 1;
+  grid-column: 1; grid-row: 1; align-self: center;
+}
+/* nummer links, titel rechts ervan, tekst eronder over de hele breedte */
+.stappen .stappen__list li { grid-template-columns: auto 1fr; column-gap: 12px; }
+.stappen .stappen__list li h3 { grid-column: 2; grid-row: 1; align-self: center; margin: 0; }
+.stappen .stappen__list li p { grid-column: 1 / -1; }
+
+/* Offerteformulier: "Kies er één of meer." dik en blauw, zodat duidelijk is dat meerdere keuzes kunnen */
+.qw .qw__hint.qw__hint--meer { color: var(--cta, #007dba); font-weight: 700; }
+
+/* Taalknop NL | EN rechtsboven in de donkere balk */
+.top .top__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.taal { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: .82rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.taal a { color: rgba(255, 255, 255, .6); text-decoration: none; padding: 2px 4px; border-radius: 4px; }
+.taal a:hover { color: #fff; }
+.taal a[aria-current] { color: #fff; }
+.taal span { color: rgba(255, 255, 255, .35); }
+
+/* Taalkeuze in het uitklapmenu; in de bovenbalk alleen op grote schermen */
+.taal-mob { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 0 14px; }
+.taal-mob a { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1.5px solid var(--line, #dfe5ec); border-radius: 12px; color: var(--ink, #0b1b2b); font-weight: 700; text-decoration: none; }
+.taal-mob a[aria-current] { background: var(--navy, #0b2a4a); border-color: var(--navy, #0b2a4a); color: #fff; }
+@media (width <= 1060px) { .top .taal { display: none; } }
+.taal-mob a { gap: 10px; }
+.taal-mob .vlag { flex: none; border-radius: 3px; box-shadow: 0 0 0 1px rgba(11, 27, 43, .15); }
+
+/* Werkgebied onder het logo in de footer */
+.ftr .ftr__brand .ftr__gebied { margin-top: 12px; color: #fff; font-weight: 700; }
+
+/* Footer onderregel: Copyright en Privacy naast elkaar */
+.ftr .ftr__links { display: inline-flex; gap: 20px; flex-wrap: wrap; }
+
+/* Offerte: lange woorden in vragen (zoals meerjarenonderhoudsplan) afbreken op smalle schermen */
+.qw .qw__screen { min-width: 0; }
+.qw .qw__q { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+
+/* Optionele foto-upload in het offerteformulier */
+.qw .foto-veld .foto-input { display: block; width: 100%; padding: 14px; border: 1.5px dashed var(--line, #c9d3de); border-radius: 12px; background: #f7f9fb; font: inherit; font-size: .95rem; color: var(--ink-2, #33475b); cursor: pointer; }
+.qw .foto-veld .foto-input:hover { border-color: var(--cta, #007dba); }
+.qw .foto-veld .foto-input::file-selector-button { margin-right: 12px; padding: 9px 16px; border: 0; border-radius: 8px; background: var(--navy, #0b2a4a); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.qw .foto-veld .foto-hint { margin-top: 6px; font-size: .85rem; color: var(--muted, #6b7a8c); }
+
+/* Adresveld: groen met vinkje als het adres klopt, rood met kruis als het niet klopt */
+.adres-icoon { position: absolute; right: 14px; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; display: none; pointer-events: none; background-repeat: no-repeat; background-position: center; background-size: 14px; }
+.adres-ok .adres-icoon { display: block; background-color: #1a9e55; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.adres-fout .adres-icoon { display: block; background-color: #d0302b; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E"); }
+.qw .adres-wrap.adres-ok input[name="Locatie"], .qw .adres-wrap.adres-fout input[name="Locatie"] { padding-right: 46px; }
+.qw .adres-wrap.adres-ok input[name="Locatie"] { border-color: #1a9e55; background: #f1fbf5; }
+.qw .adres-wrap.adres-fout input[name="Locatie"] { border-color: #d0302b; background: #fdf3f2; }
+.qw .adres-wrap.adres-ok input[name="Locatie"]:focus { box-shadow: 0 0 0 3px rgba(26, 158, 85, .25); }
+.qw .adres-wrap.adres-fout input[name="Locatie"]:focus { box-shadow: 0 0 0 3px rgba(208, 48, 43, .25); }
+.adres-melding { margin-top: 6px; color: #d0302b; font-size: .9rem; font-weight: 600; }
+/* Geen dubbele melding als het formulier zelf al de foutmelding toont */
+.adres-wrap:has(.err:not([hidden])) .adres-melding { display: none; }
+
+/* Rood sterretje bij verplichte velden */
+.verplicht { color: #d0302b; font-weight: 700; }
+/* Organisatie is optioneel voor particulieren: dan geen sterretje */
+.label:has([data-org-opt]:not([hidden])) .verplicht { display: none; }
+
+/* Verplichte velden: groen met vinkje of rood met kruis */
+.qw .field input.veld-ok, .qw .field input.veld-fout { padding-right: 46px; background-repeat: no-repeat; background-position: right 14px center; background-size: 22px; }
+.qw .field input.veld-ok { border-color: #1a9e55; background-color: #f1fbf5; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231a9e55'/%3E%3Cpath d='M7 12.5l3.3 3.3L17 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.qw .field input.veld-fout { border-color: #d0302b; background-color: #fdf3f2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23d0302b'/%3E%3Cpath d='M8.5 8.5l7 7M15.5 8.5l-7 7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.qw .field input.veld-ok:focus { box-shadow: 0 0 0 3px rgba(26, 158, 85, .25); }
+.qw .field input.veld-fout:focus { box-shadow: 0 0 0 3px rgba(208, 48, 43, .25); }
+
+/* Homepage, schuifkaarten op mobiel: alleen titel en "Bekijk de aanpak" */
+@media (width <= 900px) { main .wie .tiles .tile .tile__haak { display: none; } }
+
+/* Paginatitels: lange woorden (zoals Opleverschoonmaak) niet over de foto laten lopen */
+.ph .ph__text { min-width: 0; }
+.ph .ph__text .h1 { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 14 7 6; -webkit-hyphenate-limit-before: 7; -webkit-hyphenate-limit-after: 6; }
+
+/* FAQ niet in het hoofdmenu op de computer (wel in het uitklapmenu en de footer) */
+.hdr .hdr__nav li:has(> a[href*="/veelgestelde-vragen/"]) { display: none; }
+
+/* Meerdere foto's: lijstje met voorbeeld en verwijderknop */
+.qw .foto-lijst { display: grid; gap: 8px; margin-top: 10px; padding: 0; list-style: none; }
+.qw .foto-lijst li { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 1px solid var(--line, #dfe5ec); border-radius: 10px; background: #fff; }
+.qw .foto-duim { width: 44px; height: 44px; flex: none; object-fit: cover; border-radius: 6px; background: #eef2f6; }
+.qw .foto-naam { flex: 1; min-width: 0; font-size: .88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qw .foto-weg { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #fdecea; color: #d0302b; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.qw .foto-weg:hover { background: #f9d6d2; }
+.qw .foto-vol .foto-input { opacity: .5; pointer-events: none; }
+.qw .foto-bezig .foto-input { opacity: .6; cursor: progress; }
+/* Verborgen veld tegen spamrobots */
+.hp-veld { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+
+/* Homepage, schuifkaarten op mobiel: blauw vlak overal even hoog, ongeacht de lengte van de titel */
+@media (width <= 900px) { main .wie .tiles .tile .tile__body { min-height: 138px; align-content: space-between; } }
+/* Schuifkaarten (mobiel en computer): foto stopt bij de bovenkant van het blauwe vlak, geen foto achter het blauw */
+main .wie .tiles .tile > a { display: flex; flex-direction: column; }
+main .wie .tiles .tile .tile__img { position: relative; inset: auto; flex: 1 1 0; height: 0; min-height: 0; transform: none; }
+main .wie .tiles .tile .tile__shade { display: none; }
+main .wie .tiles .tile .tile__body { position: relative; inset: auto; flex: none; background: var(--navy-900, #081c38); }
+
+/* Computer: smalle kaarten even hoog blauw vlak, zodat de foto's op dezelfde hoogte stoppen */
+@media (width > 900px) { main .wie .tiles .tile .tile__body { min-height: 128px; } }
+/* Computer: schuifkaarten iets lager (was 440–600 px) */
+@media (width > 900px) { main .wie .tiles.tiles { height: clamp(380px, 36vw, 480px); } }
+
+/* Homepage: knop naar de FAQ onder de vragen */
+.faqsec .faq-meer { grid-column: -2 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 8px; }
+.faqsec .faq-meer p { margin: 0; color: var(--ink-2, #33475b); font-size: 1.02rem; }
+
+/* KvK-nummer in de footer */
+.ftr .ftr__kvk { white-space: nowrap; margin-left: 6px; }
+@media (width <= 700px) { .ftr .ftr__kvk { display: block; margin-left: 0; } }
