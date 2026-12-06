@@ -150,3 +150,15 @@ main .hero .hero__h1 { font-size: clamp(2.55rem, 5.1vw, 4.95rem); }
 
 /* FAQ niet in het hoofdmenu op de computer (wel in het uitklapmenu en de footer) */
 .hdr .hdr__nav li:has(> a[href*="/veelgestelde-vragen/"]) { display: none; }
+
+/* Meerdere foto's: lijstje met voorbeeld en verwijderknop */
+.qw .foto-lijst { display: grid; gap: 8px; margin-top: 10px; padding: 0; list-style: none; }
+.qw .foto-lijst li { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 1px solid var(--line, #dfe5ec); border-radius: 10px; background: #fff; }
+.qw .foto-duim { width: 44px; height: 44px; flex: none; object-fit: cover; border-radius: 6px; background: #eef2f6; }
+.qw .foto-naam { flex: 1; min-width: 0; font-size: .88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qw .foto-weg { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #fdecea; color: #d0302b; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.qw .foto-weg:hover { background: #f9d6d2; }
+.qw .foto-vol .foto-input { opacity: .5; pointer-events: none; }
+.qw .foto-bezig .foto-input { opacity: .6; cursor: progress; }
+/* Verborgen veld tegen spamrobots */
+.hp-veld { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
